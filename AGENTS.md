@@ -1,6 +1,6 @@
 ## Purpose
 
-This repo is **Java Dependency Analyzer** (v1.6.0), a Python CLI tool that inspects Java dependency hierarchies. Built with Python ^3.14 and managed via Poetry 2.1.1 using PEP 621 config (`pyproject.toml`). Author: Ron Webb <ron@ronella.xyz>; main package: `java_dependency_analyzer`.
+This repo is **Java Dependency Analyzer** (v1.6.1), a Python CLI tool that inspects Java dependency hierarchies. Built with Python ^3.14 and managed via Poetry 2.1.1 using PEP 621 config (`pyproject.toml`). Author: Ron Webb <ron@ronella.xyz>; main package: `java_dependency_analyzer`.
 
 - Install deps: `poetry install`
 - Run tests + coverage: `poetry run pytest --cov=java_dependency_analyzer tests --cov-report html`
@@ -33,6 +33,7 @@ The linter must always score **10/10**. Minimum test coverage is **80%**.
 - `.gitignore` — excludes IDE files, `__pycache__`, `.env`, log files, `htmlcov/`; preserves `poetry.lock`
 - `.gitattributes` — enforces LF line endings for non-Windows files
 - `.github/workflows/publish.yml` — on push to `main`: runs tests, then builds and publishes to PyPI with `poetry publish --build` (needs the `PYPI_TOKEN` secret)
+- `.github/workflows/run-tests.yml` — on every push and pull request: runs pylint and pytest with coverage, then uploads the coverage report
 - `CHANGELOG.md` — follows Keep a Changelog format; update on every release
 - `README.md` — project overview, requirements, setup, and usage
 - `poetry.toml` — Poetry local config; enables in-project virtualenv creation
@@ -74,3 +75,4 @@ The linter must always score **10/10**. Minimum test coverage is **80%**.
 - The Maven Central search API (`central.sonatype.com/solrsearch/select`) supports checksum (`1:`) and `a:`/`v:` queries; `JarCoordinateResolver` uses it and is overridable via `MAVEN_SEARCH_URL`. `search.maven.org` was flaky (timeouts, empty results for existing artifacts), so it is not the default (learned 2026-10-07).
 - `cli.py` is at pylint's 1000-line module limit (`.pylintrc` must not change); put new helpers/classes in `util/` instead, as done with `LoggingGroup` (learned 2026-10-25).
 - `MAVEN_CENTRAL_URL` defaults to the googleapis mirror (`maven-central.storage-download.googleapis.com`); there is no separate mirror env var, so tests mock that host (learned 2026-10-25).
+- `run-tests.yml` pins an older Poetry (2.1.1) than local, so after re-locking, confirm that version accepts the lock file with `poetry check --lock` (learned 2026-12-31).

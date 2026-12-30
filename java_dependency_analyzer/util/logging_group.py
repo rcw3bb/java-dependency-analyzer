@@ -59,6 +59,9 @@ class LoggingGroup(click.Group):
         except click.Abort:
             _logger.error("Aborted by the user.")
             raise
+        except click.exceptions.Exit:
+            # A normal exit (e.g. --help), though it subclasses RuntimeError.
+            raise
         except Exception:
             _logger.exception("Unexpected error")
             raise
