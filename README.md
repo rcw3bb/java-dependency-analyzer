@@ -1,4 +1,4 @@
-# Java Dependency Analyzer 1.6.0
+# Java Dependency Analyzer 1.6.1
 
 > A Python CLI tool that inspects Java dependency hierarchies in Maven and Gradle projects and reports known vulnerabilities.
 
@@ -361,7 +361,8 @@ graph TD
     Parser --> GradleDepTreeParser
     Parser --> SbomParser
     Parser --> JarParser
-    JarParser --> JarResolver["JarCoordinateResolver<br/>(Maven Central search)"]    CLI --> Resolver["TransitiveResolver<br/>(Maven Central)"]
+    JarParser --> JarResolver["JarCoordinateResolver<br/>(Maven Central search)"]
+    CLI --> Resolver["TransitiveResolver<br/>(Maven Central)"]
     CLI --> Scanner["VulnerabilityScanner (ABC)"]
     Scanner --> OsvScanner["OsvScanner<br/>(OSV.dev API)"]
     Scanner --> GhsaScanner["GhsaScanner<br/>(GitHub Advisory DB)"]
@@ -375,7 +376,8 @@ graph TD
     MavenDepTreeParser --> Dependency
     GradleDepTreeParser --> Dependency
     SbomParser --> Dependency
-    JarResolver --> Dependency    Resolver --> Dependency
+    JarResolver --> Dependency
+    Resolver --> Dependency
     OsvScanner --> Dependency
     GhsaScanner --> Dependency
     JsonReporter --> ScanResult["ScanResult"]

@@ -1705,6 +1705,19 @@ class TestErrorLogging:
         assert result.exit_code == 2
         assert "Missing argument" in caplog.text
 
+    def test_subcommand_help_is_not_logged_as_error(self, caplog):
+        """
+        Asking a subcommand for help should not be logged as an error.
+
+        :author: Ron Webb
+        :since: 1.6.1
+        """
+        with caplog.at_level("ERROR", logger="java_dependency_analyzer.cli"):
+            result = CliRunner().invoke(main, ["jar", "--help"])
+
+        assert result.exit_code == 0
+        assert "Unexpected error" not in caplog.text
+
     def test_unexpected_exception_is_logged(self, caplog):
         """An unexpected exception should be logged with its traceback."""
         with patch(

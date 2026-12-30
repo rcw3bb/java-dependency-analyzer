@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.1 - 2026-12-31
+
+### Changed
+- Update project and development dependencies, and refresh GitHub Actions workflow versions.
+
+### Fixed
+- Prevent subcommand `--help` from being logged as an unexpected error.
+
 ## 1.6.0 - 2026-10-07
 ### Added
 - `jar` subcommand: scan jar files for known dependency vulnerabilities. `FILE` is a text file listing jars (absolute paths or jar file names, one per line); with `--jar`, `FILE` is a single jar.
